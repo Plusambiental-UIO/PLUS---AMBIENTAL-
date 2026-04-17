@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Plus Ambiental Quito | Gestión Integral de Devoluciones y Residuos</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+            scroll-behavior: smooth;
+        }
+
+        /* Paleta de colores */
+        :root {
+            --verde-oscuro: #1B5E2A;
+            --verde-claro: #66BB6A;
+            --verde-suave: #E8F5E9;
+            --amarillo: #F9A825;
+            --negro: #1A1A1A;
+            --blanco: #FFFFFF;
+            --gris-claro: #F5F5F5;
+            --gris-texto: #4A4A4A;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Header */
+        header {
+            background: var(--blanco);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--verde-claro);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo img {
+            height: 48px;
+        }
+
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--verde-oscuro);
+        }
+
+        .logo-text span {
+            color: var(--amarillo);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--negro);
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--verde-oscuro);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--verde-oscuro);
+            padding: 8px 20px;
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 700;
+        }
+
+        .btn-outline:hover {
+            background: var(--verde-oscuro);
+            color: var(--blanco) !important;
+        }
+
+        /* Botones */
+        .btn-primary {
+            background: var(--verde-oscuro);
+            color: var(--blanco);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #0F4A1E;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--verde-oscuro);
+            color: var(--verde-oscuro);
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--verde-oscuro);
+            color: var(--blanco);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--verde-suave) 0%, var(--blanco) 100%);
+            padding: 60px 0 70px;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-badge {
+            background: var(--amarillo);
+            color: var(--negro);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--verde-oscuro);
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--gris-texto);
+            margin-bottom: 30px;
+            max-width: 550px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .hero-stats div {
+            text-align: center;
+        }
+
+        .hero-stats .number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--verde-oscuro);
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 30px;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Secciones */
+        .section {
+            padding: 70px 0;
+        }
+
+        .section-dark {
+            background: var(--negro);
+            color: var(--blanco);
+        }
+
+        .section-dark .section-title {
+            color: var(--blanco);
+        }
+
+        .section-dark .section-sub {
+            color: #CCCCCC;
+        }
+
+        .section-light {
+            background: var(--verde-suave);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--verde-oscuro);
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 48px auto;
+            color: var(--gris-texto);
+            font-size: 1.1rem;
+        }
+
+        /* Tarjetas de servicio */
+        .services-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .service-card {
+            background: var(--blanco);
+            border-radius: 24px;
+            padding: 32px 24px;
+            width: 280px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s;
+            border: 1px solid #E0E0E0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--verde-claro);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--verde-oscuro);
+        }
+
+        /* Beneficios */
+        .benefits-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .benefit-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            width: 280px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .benefit-item i {
+            font-size: 2rem;
+            color: var(--amarillo);
+            margin-bottom: 15px;
+        }
+
+        /* Proceso */
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .step {
+            background: var(--blanco);
+            border-radius: 20px;
+            padding: 25px;
+            width: 220px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--amarillo);
+        }
+
+        .step-number {
+            background: var(--verde-oscuro);
+            color: var(--blanco);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: 700;
+        }
+
+        /* Testimonios */
+        .testimonials-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .testimonial-card {
+            background: var(--blanco);
+            border-radius: 24px;
+            padding: 28px;
+            width: 340px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .testimonial-card i {
+            color: var(--amarillo);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-card h4 {
+            margin-top: 15px;
+            color: var(--verde-oscuro);
+        }
+
+        /* Contacto */
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+            background: var(--blanco);
+            padding: 32px;
+            border-radius: 28px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #E0E0E0;
+        }
+
+        .contact-info i {
+            color: var(--verde-claro);
+            margin-right: 10px;
+            width: 30px;
+        }
+
+        .contact-info p {
+            margin: 15px 0;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 10px 0 18px;
+            border: 1px solid #DDD;
+            border-radius: 16px;
+            font-family: inherit;
+            background: var(--blanco);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--verde-claro);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--negro);
+            color: #AAAAAA;
+            padding: 50px 0 30px;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--blanco);
+        }
+
+        .footer-logo span {
+            color: var(--amarillo);
+        }
+
+        .social-icons a {
+            color: #AAAAAA;
+            font-size: 1.4rem;
+            margin-right: 18px;
+            transition: 0.2s;
+        }
+
+        .social-icons a:hover {
+            color: var(--amarillo);
+        }
+
+        .cert-badge {
+            background: var(--verde-oscuro);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 800px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            .container {
+                padding: 0 20px;
+            }
+            .section {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <div class="logo-text">Plus<span>Ambiental</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#proceso">Metodología</a></li>
+                <li><a href="#beneficios">Beneficios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#contacto" class="btn-outline">Solicitar recolección</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <i class="fas fa-certificate"></i> Gestor Ambiental Certificado MAATE
+                </div>
+                <h1>Transformamos sus productos devueltos en recursos sostenibles</h1>
+                <p>Servicio gratuito de recolección, clasificación y certificación ambiental para empresas del Distrito Metropolitano de Quito.</p>
+                <a href="#contacto" class="btn-primary"><i class="fas fa-truck"></i> Solicitar recolección gratuita</a>
+                <div class="hero-stats">
+                    <div><div class="number">+32 ton</div><div>gestionadas</div></div>
+                    <div><div class="number">+500</div><div>toneladas/mes capacidad</div></div>
+                    <div><div class="number">7</div><div>empresas aliadas</div></div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&auto=format" alt="Gestión de residuos y economía circular">
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="section">
+        <div class="container">
+            <h2 class="section-title">¿Qué residuos gestionamos?</h2>
+            <p class="section-sub">Aceptamos productos devueltos, mermas y residuos no peligrosos de su empresa, completamente gratis.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-apple-alt"></i></div>
+                    <h3>Alimentos</h3>
+                    <p>Frescos, envasados, con fecha próxima, devoluciones de supermercados e industria.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-box"></i></div>
+                    <h3>Productos no perecederos</h3>
+                    <p>Útiles escolares, juguetes, textiles, artículos en buen estado pero no comercializables.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-recycle"></i></div>
+                    <h3>Plásticos y empaques</h3>
+                    <p>Fundas, envases, plásticos de un solo uso. Destrucción térmica controlada.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-newspaper"></i></div>
+                    <h3>Papel y cartón</h3>
+                    <p>Clasificación y comercialización a recicladoras autorizadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metodología (Proceso) -->
+    <section id="proceso" class="section section-light">
+        <div class="container">
+            <h2 class="section-title">Metodología de trabajo</h2>
+            <p class="section-sub">Proceso certificado con trazabilidad total y actas de validación</p>
+            <div class="process-steps">
+                <div class="step"><div class="step-number">1</div><h3>Contacto</h3><p>Recepción de solicitud y diagnóstico en sitio</p></div>
+                <div class="step"><div class="step-number">2</div><h3>Convenio</h3><p>Firma de acuerdo de colaboración</p></div>
+                <div class="step"><div class="step-number">3</div><h3>Recolección</h3><p>Transporte seguro y gratuito</p></div>
+                <div class="step"><div class="step-number">4</div><h3>Clasificación</h3><p>Separación técnica en centro de acopio</p></div>
+                <div class="step"><div class="step-number">5</div><h3>Procesamiento</h3><p>Alimento animal / destrucción térmica</p></div>
+                <div class="step"><div class="step-number">6</div><h3>Acta de validación</h3><p>Certificada con fotos y firma del gestor</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios para empresas -->
+    <section id="beneficios" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Beneficios para su empresa</h2>
+            <p class="section-sub">Más de 7 empresas ya confían en Plus Ambiental Quito</p>
+            <div class="benefits-grid">
+                <div class="benefit-item"><i class="fas fa-file-alt"></i><h3>Acta de validación</h3><p>Certificada por gestor ambiental MAATE, con fotografías y trazabilidad</p></div>
+                <div class="benefit-item"><i class="fas fa-chart-line"></i><h3>Cumplimiento normativo</h3><p>Respaldo para auditorías ambientales y reportes ESG</p></div>
+                <div class="benefit-item"><i class="fas fa-dollar-sign"></i><h3>100% gratuito</h3><p>Sin costo para su empresa. Nosotros recolectamos y procesamos</p></div>
+                <div class="benefit-item"><i class="fas fa-hand-holding-heart"></i><h3>Impacto social</h3><p>Generamos empleo, educación ambiental y ayudamos a grupos vulnerables</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destino de los productos -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">¿Qué hacemos con sus productos?</h2>
+            <p class="section-sub">Economía circular en acción</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-piggy-bank"></i></div>
+                    <h3>Alimento para animales</h3>
+                    <p>Transformamos residuos orgánicos en alimento balanceado para cerdos, aves, perros y gatos.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-chalkboard-user"></i></div>
+                    <h3>Educación ambiental</h3>
+                    <p>Productos recuperados se utilizan en talleres y campañas educativas en comunidades.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-fire"></i></div>
+                    <h3>Destrucción térmica</h3>
+                    <p>Plásticos no reciclables se destruyen en hornos especiales con control de emisiones.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-chart-bar"></i></div>
+                    <h3>Reciclaje</h3>
+                    <p>Papel, cartón y metales se comercializan a recicladoras autorizadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="section section-light">
+        <div class="container">
+            <h2 class="section-title">Lo que dicen nuestros aliados</h2>
+            <p class="section-sub">Empresas que ya transforman sus devoluciones con nosotros</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Plus Ambiental nos permite dar disposición final responsable a nuestros productos devueltos, con documentación certificada para auditorías."</p>
+                    <h4>— Gerente de Sostenibilidad</h4>
+                    <small>Empresa de Alimentos</small>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Servicio confiable, gratuito y con actas fotográficas que respaldan nuestra gestión ambiental. Recomendados."</p>
+                    <h4>— Responsable Ambiental</h4>
+                    <small>Empresa de Retail</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="section">
+        <div class="container">
+            <h2 class="section-title">Solicite su recolección gratuita</h2>
+            <p class="section-sub">Complete el formulario y nos contactaremos para agendar un diagnóstico en sus instalaciones</p>
+            <div class="contact-flex">
+                <div class="contact-info">
+                    <i class="fas fa-map-marker-alt"></i> <strong>Centro de Acopio:</strong> Guamaní, Quito<br><br>
+                    <i class="fas fa-tractor"></i> <strong>Granja de Procesamiento:</strong> Latacunga, Toacazo<br><br>
+                    <i class="fas fa-envelope"></i> plusambiental.uio@gmail.com<br><br>
+                    <i class="fab fa-whatsapp"></i> 0987909862 / 0984460596<br><br>
+                    <i class="fas fa-clock"></i> Lunes a Viernes: 08:00 - 17:00<br>
+                    Sábados: 08:00 - 12:00<br><br>
+                    <div class="cert-badge">
+                        <i class="fas fa-certificate"></i> Gestor Ambiental Certificado<br>
+                        MAATE: MATE-RA-2024-529190
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form action="#" method="post">
+                        <input type="text" placeholder="Nombre de la empresa" required>
+                        <input type="text" placeholder="Persona de contacto" required>
+                        <input type="email" placeholder="Correo electrónico" required>
+                        <input type="tel" placeholder="Teléfono" required>
+                        <select required>
+                            <option value="">Tipo de productos a entregar</option>
+                            <option>Alimentos (devoluciones, fechas próximas)</option>
+                            <option>Productos no perecederos</option>
+                            <option>Plásticos y empaques</option>
+                            <option>Papel y cartón</option>
+                            <option>Varios / Mixto</option>
+                        </select>
+                        <textarea rows="3" placeholder="Volumen aproximado y frecuencia deseada (semanal, quincenal, mensual)"></textarea>
+                        <button type="submit" class="btn-primary" style="width:100%"><i class="fas fa-truck"></i> Solicitar diagnóstico gratuito</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-grid">
+        <div>
+            <div class="footer-logo">Plus<span>Ambiental</span></div>
+            <p style="margin-top: 15px; max-width: 280px;">Gestión integral de devoluciones y residuos no peligrosos. Economía circular con impacto social.</p>
+            <div class="social-icons" style="margin-top: 20px;">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+        <div>
+            <h4 style="color:white;">Enlaces</h4>
+            <ul style="list-style: none; margin-top: 12px;">
+                <li><a href="#servicios" style="color:#AAAAAA; text-decoration:none;">Servicios</a></li>
+                <li><a href="#proceso" style="color:#AAAAAA; text-decoration:none;">Metodología</a></li>
+                <li><a href="#beneficios" style="color:#AAAAAA; text-decoration:none;">Beneficios</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 style="color:white;">Contacto directo</h4>
+            <p style="margin-top: 12px;"><i class="fas fa-phone"></i> 0987909862</p>
+            <p><i class="fab fa-whatsapp"></i> 0984460596</p>
+            <p><i class="fas fa-envelope"></i> plusambiental.uio@gmail.com</p>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 48px; font-size: 0.8rem; border-top: 1px solid #333; padding-top: 25px;">
+        <p>© 2025 Plus Ambiental Quito | Gestor Ambiental Certificado MATE-RA-2024-529190 | Todos los derechos reservados</p>
+    </div>
+</footer>
+</body>
+</html>
