@@ -7,7 +7,7 @@
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -22,7 +22,6 @@
             scroll-behavior: smooth;
         }
 
-        /* Paleta de colores */
         :root {
             --verde-oscuro: #1B5E2A;
             --verde-claro: #66BB6A;
@@ -30,7 +29,6 @@
             --amarillo: #F9A825;
             --negro: #1A1A1A;
             --blanco: #FFFFFF;
-            --gris-claro: #F5F5F5;
             --gris-texto: #4A4A4A;
             --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
             --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.1);
@@ -42,14 +40,13 @@
             padding: 0 32px;
         }
 
-        /* Header */
         header {
             background: var(--blanco);
             box-shadow: var(--shadow-sm);
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 2px solid var(--verde-claro);
+            border-bottom: 3px solid var(--amarillo);
         }
 
         nav {
@@ -63,21 +60,36 @@
         .logo {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 12px;
         }
 
-        .logo img {
+        .logo-icon {
+            background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-claro));
+            width: 48px;
             height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--amarillo);
+            font-size: 1.6rem;
+            box-shadow: var(--shadow-sm);
         }
 
         .logo-text {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             font-weight: 800;
             color: var(--verde-oscuro);
         }
 
         .logo-text span {
             color: var(--amarillo);
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            color: var(--gris-texto);
+            letter-spacing: 1px;
         }
 
         .nav-links {
@@ -105,6 +117,7 @@
             border-radius: 40px;
             background: transparent;
             font-weight: 700;
+            transition: 0.2s;
         }
 
         .btn-outline:hover {
@@ -112,7 +125,6 @@
             color: var(--blanco) !important;
         }
 
-        /* Botones */
         .btn-primary {
             background: var(--verde-oscuro);
             color: var(--blanco);
@@ -132,24 +144,6 @@
             box-shadow: var(--shadow-md);
         }
 
-        .btn-secondary {
-            background: transparent;
-            border: 2px solid var(--verde-oscuro);
-            color: var(--verde-oscuro);
-            padding: 12px 28px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            display: inline-block;
-            transition: 0.2s;
-        }
-
-        .btn-secondary:hover {
-            background: var(--verde-oscuro);
-            color: var(--blanco);
-        }
-
-        /* Hero */
         .hero {
             background: linear-gradient(135deg, var(--verde-suave) 0%, var(--blanco) 100%);
             padding: 60px 0 70px;
@@ -185,6 +179,11 @@
             margin-bottom: 20px;
         }
 
+        .hero-text h1 .highlight {
+            color: var(--amarillo);
+            background: none;
+        }
+
         .hero-text p {
             font-size: 1.1rem;
             color: var(--gris-texto);
@@ -194,8 +193,9 @@
 
         .hero-stats {
             display: flex;
-            gap: 30px;
+            gap: 40px;
             margin-top: 30px;
+            flex-wrap: wrap;
         }
 
         .hero-stats div {
@@ -206,6 +206,11 @@
             font-size: 1.8rem;
             font-weight: 800;
             color: var(--verde-oscuro);
+        }
+
+        .hero-stats .label {
+            font-size: 0.85rem;
+            color: var(--gris-texto);
         }
 
         .hero-image {
@@ -219,7 +224,6 @@
             box-shadow: var(--shadow-md);
         }
 
-        /* Secciones */
         .section {
             padding: 70px 0;
         }
@@ -257,7 +261,6 @@
             font-size: 1.1rem;
         }
 
-        /* Tarjetas de servicio */
         .services-grid {
             display: flex;
             flex-wrap: wrap;
@@ -293,7 +296,6 @@
             color: var(--verde-oscuro);
         }
 
-        /* Beneficios */
         .benefits-grid {
             display: flex;
             flex-wrap: wrap;
@@ -307,7 +309,6 @@
             padding: 25px;
             width: 280px;
             text-align: center;
-            backdrop-filter: blur(5px);
         }
 
         .benefit-item i {
@@ -316,7 +317,6 @@
             margin-bottom: 15px;
         }
 
-        /* Proceso */
         .process-steps {
             display: flex;
             flex-wrap: wrap;
@@ -347,7 +347,6 @@
             font-weight: 700;
         }
 
-        /* Testimonios */
         .testimonials-grid {
             display: flex;
             flex-wrap: wrap;
@@ -374,7 +373,6 @@
             color: var(--verde-oscuro);
         }
 
-        /* Contacto */
         .contact-flex {
             display: flex;
             flex-wrap: wrap;
@@ -415,7 +413,6 @@
             border-color: var(--verde-claro);
         }
 
-        /* Footer */
         footer {
             background: var(--negro);
             color: #AAAAAA;
@@ -459,12 +456,22 @@
             margin-top: 15px;
         }
 
+        .success-message {
+            background: #4CAF50;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+            display: none;
+        }
+
         @media (max-width: 800px) {
             .nav-links {
                 display: none;
             }
             .hero-text h1 {
-                font-size: 2.2rem;
+                font-size: 2rem;
             }
             .container {
                 padding: 0 20px;
@@ -481,7 +488,13 @@
     <div class="container">
         <nav>
             <div class="logo">
-                <div class="logo-text">Plus<span>Ambiental</span></div>
+                <div class="logo-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div>
+                    <div class="logo-text">Plus<span>Ambiental</span></div>
+                    <div class="logo-sub">QUITO</div>
+                </div>
             </div>
             <ul class="nav-links">
                 <li><a href="#inicio">Inicio</a></li>
@@ -496,20 +509,19 @@
 </header>
 
 <main>
-    <!-- Hero -->
     <section id="inicio" class="hero">
         <div class="container hero-grid">
             <div class="hero-text">
                 <div class="hero-badge">
                     <i class="fas fa-certificate"></i> Gestor Ambiental Certificado MAATE
                 </div>
-                <h1>Transformamos sus productos devueltos en recursos sostenibles</h1>
-                <p>Servicio gratuito de recolección, clasificación y certificación ambiental para empresas del Distrito Metropolitano de Quito.</p>
-                <a href="#contacto" class="btn-primary"><i class="fas fa-truck"></i> Solicitar recolección gratuita</a>
+                <h1>¿Devoluciones? <span class="highlight">Nosotros las convertimos</span> en alimento y educación 🌱</h1>
+                <p><strong>¡Cero costo para tu empresa!</strong> Recolectamos tus productos devueltos, mermas y residuos no peligrosos. Te entregamos un acta de validación certificada con fotos y trazabilidad total.</p>
+                <a href="#contacto" class="btn-primary"><i class="fas fa-truck"></i> ¡Quiero mi recolección GRATIS!</a>
                 <div class="hero-stats">
-                    <div><div class="number">+32 ton</div><div>gestionadas</div></div>
-                    <div><div class="number">+500</div><div>toneladas/mes capacidad</div></div>
-                    <div><div class="number">7</div><div>empresas aliadas</div></div>
+                    <div><div class="number">+30 ton</div><div class="label">gestionadas</div></div>
+                    <div><div class="number">1-2 ton/mes</div><div class="label">capacidad mensual</div></div>
+                    <div><div class="number">4</div><div class="label">empresas aliadas</div></div>
                 </div>
             </div>
             <div class="hero-image">
@@ -518,7 +530,6 @@
         </div>
     </section>
 
-    <!-- Servicios -->
     <section id="servicios" class="section">
         <div class="container">
             <h2 class="section-title">¿Qué residuos gestionamos?</h2>
@@ -548,7 +559,6 @@
         </div>
     </section>
 
-    <!-- Metodología (Proceso) -->
     <section id="proceso" class="section section-light">
         <div class="container">
             <h2 class="section-title">Metodología de trabajo</h2>
@@ -564,11 +574,10 @@
         </div>
     </section>
 
-    <!-- Beneficios para empresas -->
     <section id="beneficios" class="section section-dark">
         <div class="container">
             <h2 class="section-title">Beneficios para su empresa</h2>
-            <p class="section-sub">Más de 7 empresas ya confían en Plus Ambiental Quito</p>
+            <p class="section-sub">4 empresas ya confían en Plus Ambiental Quito</p>
             <div class="benefits-grid">
                 <div class="benefit-item"><i class="fas fa-file-alt"></i><h3>Acta de validación</h3><p>Certificada por gestor ambiental MAATE, con fotografías y trazabilidad</p></div>
                 <div class="benefit-item"><i class="fas fa-chart-line"></i><h3>Cumplimiento normativo</h3><p>Respaldo para auditorías ambientales y reportes ESG</p></div>
@@ -578,7 +587,6 @@
         </div>
     </section>
 
-    <!-- Destino de los productos -->
     <section class="section">
         <div class="container">
             <h2 class="section-title">¿Qué hacemos con sus productos?</h2>
@@ -608,7 +616,6 @@
         </div>
     </section>
 
-    <!-- Testimonios -->
     <section class="section section-light">
         <div class="container">
             <h2 class="section-title">Lo que dicen nuestros aliados</h2>
@@ -630,7 +637,6 @@
         </div>
     </section>
 
-    <!-- Contacto -->
     <section id="contacto" class="section">
         <div class="container">
             <h2 class="section-title">Solicite su recolección gratuita</h2>
@@ -649,12 +655,19 @@
                     </div>
                 </div>
                 <div class="contact-form">
-                    <form action="#" method="post">
-                        <input type="text" placeholder="Nombre de la empresa" required>
-                        <input type="text" placeholder="Persona de contacto" required>
-                        <input type="email" placeholder="Correo electrónico" required>
-                        <input type="tel" placeholder="Teléfono" required>
-                        <select required>
+                    <!-- FormSubmit: envía los mensajes a plusambiental.uio@gmail.com -->
+                    <form action="https://formsubmit.co/plusambiental.uio@gmail.com" method="POST">
+                        <input type="hidden" name="_subject" value="Nuevo contacto - Plus Ambiental Quito">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_next" value="#">
+                        
+                        <input type="text" name="empresa" placeholder="Nombre de la empresa" required>
+                        <input type="text" name="contacto" placeholder="Persona de contacto" required>
+                        <input type="email" name="email" placeholder="Correo electrónico" required>
+                        <input type="tel" name="telefono" placeholder="Teléfono" required>
+                        
+                        <select name="tipo_producto" required>
                             <option value="">Tipo de productos a entregar</option>
                             <option>Alimentos (devoluciones, fechas próximas)</option>
                             <option>Productos no perecederos</option>
@@ -662,9 +675,14 @@
                             <option>Papel y cartón</option>
                             <option>Varios / Mixto</option>
                         </select>
-                        <textarea rows="3" placeholder="Volumen aproximado y frecuencia deseada (semanal, quincenal, mensual)"></textarea>
-                        <button type="submit" class="btn-primary" style="width:100%"><i class="fas fa-truck"></i> Solicitar diagnóstico gratuito</button>
+                        
+                        <textarea name="mensaje" rows="3" placeholder="Volumen aproximado y frecuencia deseada (semanal, quincenal, mensual)"></textarea>
+                        
+                        <button type="submit" class="btn-primary" style="width:100%"><i class="fas fa-truck"></i> Enviar solicitud</button>
                     </form>
+                    <div id="form-success" class="success-message">
+                        <i class="fas fa-check-circle"></i> ¡Mensaje enviado! Te contactaremos pronto.
+                    </div>
                 </div>
             </div>
         </div>
@@ -701,5 +719,22 @@
         <p>© 2025 Plus Ambiental Quito | Gestor Ambiental Certificado MATE-RA-2024-529190 | Todos los derechos reservados</p>
     </div>
 </footer>
+
+<script>
+    const form = document.querySelector('form');
+    const successDiv = document.getElementById('form-success');
+    
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            setTimeout(function() {
+                successDiv.style.display = 'block';
+                form.reset();
+                setTimeout(function() {
+                    successDiv.style.display = 'none';
+                }, 5000);
+            }, 500);
+        });
+    }
+</script>
 </body>
 </html>
